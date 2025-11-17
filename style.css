@@ -1,0 +1,297 @@
+body {
+    background-color: #f0f2f5;
+    /* Nền trắng xám nhẹ */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Font hiện đại hơn */
+    margin: 0;
+    line-height: 1.6;
+    color: #333;
+}
+/* Logo chữ */
+.logo {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0077ff;
+    text-align: left;
+    margin-top: 20px;
+    font-family: "Poppins", sans-serif;
+}
+h1 {
+    font-size: 40px;
+    font-weight: 800;
+    /* In đậm hơn */
+    text-align: center;
+    margin: 50px 20px 40px;
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+}
+
+/* --- */
+
+/* === FORM TÌM KIẾM === */
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    /* Tăng khoảng cách một chút */
+    margin-bottom: 50px;
+    padding: 0 20px;
+}
+
+#search-input {
+    width: 60%;
+    max-width: 550px;
+    /* Tăng chiều rộng tối đa */
+    padding: 14px 22px;
+    font-size: 17px;
+
+    border: 1px solid #ccc;
+    /* Viền mỏng, hiện đại hơn */
+    border-radius: 25px;
+    /* Bo góc tròn */
+    outline: none;
+
+    /* Box Shadow nhẹ để tạo cảm giác nổi */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+#search-input:focus {
+    border-color: #007bff;
+    /* Highlight màu xanh khi focus */
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.2);
+    /* Hiệu ứng focus ring nhẹ */
+}
+
+/* Nút Search */
+#search-button {
+    padding: 14px 25px;
+    font-size: 17px;
+    background: #007bff;
+    /* Màu xanh dương hiện đại */
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+#search-button:hover {
+    background: #0056b3;
+    /* Màu xanh đậm hơn khi hover */
+    transform: translateY(-1px);
+    /* Hiệu ứng nhấc nhẹ */
+}
+
+#search-button:active {
+    transform: translateY(1px);
+}
+
+/* --- */
+
+/* === GRID KẾT QUẢ ẢNH (Sử dụng CSS Grid) === */
+.search-results {
+    display: grid;
+    /* Hiển thị 3 cột, mỗi cột chiếm kích thước bằng nhau */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    /* Khoảng cách giữa các item */
+    padding: 20px;
+    max-width: 1200px;
+    /* Giới hạn chiều rộng tối đa của grid */
+    margin: 0 auto;
+}
+
+.search-result {
+    /* Đảm bảo item chiếm hết không gian cột */
+    width: 100%;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-result:hover {
+    transform: translateY(-5px);
+    /* Hiệu ứng nhấc lên khi hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.search-result img {
+    width: 100%;
+    height: 300px;
+    /* Chiều cao cố định cho ảnh */
+    object-fit: cover;
+    display: block;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    transition: opacity 0.3s ease;
+}
+
+.search-result a {
+    padding: 15px;
+    display: block;
+    color: #444;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background-color 0.3s;
+}
+
+.search-result a:hover {
+    color: #007bff;
+    background-color: #f7f7f7;
+}
+
+/* --- */
+
+/* === NÚT SHOW MORE === */
+#show-more-button {
+    /* Loại bỏ định nghĩa trùng lặp, giữ lại style đẹp nhất */
+    background-color: #28a745;
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 12px 30px;
+    display: block;
+    margin: 40px auto;
+    text-align: center;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#show-more-button:hover {
+    background-color: #1e7e34;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- */
+
+/* === MEDIA QUERIES (Responsive Design) === */
+@media screen and (max-width: 768px) {
+
+    /* Trên iPad/tablet, hiển thị 2 cột */
+    .search-results {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    h1 {
+        font-size: 32px;
+        margin-top: 30px;
+    }
+
+    /* Điều chỉnh bố cục biểu mẫu để xếp chồng dọc */
+    form {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Làm cho đầu vào tìm kiếm điền vào chiều rộng tốt hơn */
+    #search-input {
+        width: 100%;
+        max-width: 90%;
+        border-radius: 8px;
+        /* Bo góc ít hơn */
+    }
+
+    /* Làm cho nút tìm kiếm có chiều rộng đầy đủ */
+    #search-button {
+        width: 90%;
+        padding: 12px;
+        border-radius: 8px;
+        /* Bo góc ít hơn */
+    }
+
+    /*Đảm bảo kết quả tìm kiếm hiển thị trong một cột duy nhất */
+    .search-results {
+        grid-template-columns: 1fr;
+        /* 1 cột duy nhất */
+        gap: 15px;
+    }
+
+    /* Làm cho mỗi kết quả tìm kiếm chiếm toàn bộ chiều rộng của container */
+    .search-result {
+        width: 90%;
+        margin: 0 auto;
+    }
+}
+/* Footer */
+.footer {
+    background-color: #333;
+    /* Nền tối cho footer */
+    color: white;
+    /* Chữ màu trắng */
+    padding: 30px 20px 20px;
+    /* Padding trên dưới */
+    text-align: center;
+    /* Căn giữa nội dung */
+    margin-top: 60px;
+    /* Khoảng cách với phần nội dung chính */
+    border-top: 4px solid #007bff;
+    /* Đường viền màu xanh dương ở trên */
+}
+
+.footer-top {
+    display: flex;
+    flex-direction: column;
+    /* Xếp chồng logo và social links */
+    align-items: center;
+    gap: 20px;
+    /* Khoảng cách giữa các phần tử */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo img {
+    /* Đảm bảo logo không quá to */
+    max-width: 100px;
+    height: auto;
+    /* Thêm một chút đổ bóng hoặc hiệu ứng để nó nổi bật hơn trên nền tối */
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2));
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    /* Khoảng cách giữa các biểu tượng social */
+}
+
+.footer-social a img {
+    /* Kích thước icon social media */
+    width: 30px;
+    height: 30px;
+    /* Hiệu ứng chuyển động nhẹ khi hover */
+    transition: transform 0.3s ease;
+    filter: invert(1);
+    /* Biến các icon (nếu chúng đen) thành màu trắng */
+}
+
+.footer-social a img:hover {
+    transform: scale(1.1);
+    /* Phóng to nhẹ khi hover */
+    filter: invert(0) brightness(0.8) sepia(1) saturate(5) hue-rotate(175deg);
+    /* Đổi màu icon thành xanh khi hover */
+}
+
+/* Thêm phần copyright (nếu muốn) */
+.footer-bottom {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #444;
+    font-size: 14px;
+    color: #aaa;
+}
